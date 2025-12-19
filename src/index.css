@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2c2c2c;
+  --primary-hover: #1a1a1a;
+  --primary-light: #e0e0e0;
+  --text-main: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --bg-surface: #f5f5f5;
+  --bg-body: #fafafa;
+  --border: #d4d4d4;
+  --border-hover: #b8b8b8;
+  
+  --status-todo: #d4d4d4;
+  --status-todo-text: #6b6b6b;
+  --status-progress: #8b8b8b;
+  --status-progress-text: #2c2c2c;
+  --status-done: #4a4a4a;
+  --status-done-text: #f5f5f5;
+  
+  --hover-overlay: rgba(44, 44, 44, 0.12);
+  --active-overlay: rgba(44, 44, 44, 0.18);
+  --hover-bg: #e8e8e8;
+  
+  --radius: 10px;
+  --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.08);
+  --shadow-md: 0 4px 12px rgba(26, 26, 26, 0.12);
+}
+
+[data-theme="dark"] {
+  --primary: #2c2c2c;
+  --primary-hover: #3d3d3d;
+  --primary-light: #4a4a4a;
+  --text-main: #e0e0e0;
+  --text-muted: #9d9d9d;
+  --bg-surface: #1a1a1a;
+  --bg-body: #0f0f0f;
+  --border: #2d2d2d;
+  --border-hover: #3d3d3d;
+  
+  --status-todo: #2d2d2d;
+  --status-todo-text: #9d9d9d;
+  --status-progress: #4d4d4d;
+  --status-progress-text: #e0e0e0;
+  --status-done: #3d3d3d;
+  --status-done-text: #b8b8b8;
+  
+  --hover-overlay: rgba(255, 255, 255, 0.12);
+  --active-overlay: rgba(255, 255, 255, 0.18);
+  --hover-bg: #2d2d2d;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+button {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  transition: all 0.2s ease;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: var(--border-hover);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--hover-overlay);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
